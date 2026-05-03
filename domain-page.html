@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My domain(s) — Adsy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#F5F8FA; --dark:#112C3E; --blue:#3E4FEA; --blue-lt:#E2E6F8;
+  --grey:#677F9B; --grey-lt:#EAF1F6; --white:#fff;
+  --green:#C0F4C2; --green-dk:#0E810C; --green-badge:#8CF08A;
+  --yellow:#F5E6BC; --red:#ED254E; --red-lt:#F4E3E9;
+}
+
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;}
+
+/* ── HEADER ── */
+.hdr{position:fixed;top:0;left:0;right:0;height:70px;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px 0 20px;z-index:100;}
+.logo{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.logo-mark{width:28px;height:28px;background:var(--blue);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;}
+.logo-mark svg{width:16px;height:16px;}
+.logo-text{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;
+  color:var(--dark);letter-spacing:-0.3px;}
+.hdr-right{display:flex;align-items:center;gap:30px;}
+.hdr-balance{display:flex;gap:16px;}
+.bal{font-size:14px;color:var(--grey);white-space:nowrap;}
+.bal strong{font-weight:500;color:var(--dark);}
+.hdr-icons{display:flex;align-items:center;gap:20px;}
+.ic-wrap{position:relative;width:24px;height:24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;}
+.badge{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;
+  font-size:8px;font-weight:600;width:15px;height:15px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;}
+.badge.blue{background:var(--blue);}
+.avatar{width:26px;height:26px;border-radius:50%;background:#3D5066;color:#fff;
+  font-size:10px;font-weight:500;letter-spacing:.6px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;}
+
+/* ── LAYOUT ── */
+.layout{display:flex;padding-top:70px;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:257px;flex-shrink:0;position:sticky;top:70px;
+  height:calc(100vh - 70px);display:flex;flex-direction:column;overflow:hidden;}
+.sidebar-top{flex:1;display:flex;flex-direction:column;}
+.nav-item{height:50px;display:flex;align-items:center;gap:11px;padding-left:20px;
+  cursor:pointer;font-size:16px;color:var(--grey);position:relative;
+  white-space:nowrap;user-select:none;}
+.nav-item.active{border-left:2px solid var(--blue);color:var(--dark);padding-left:18px;}
+.nav-icon{width:24px;height:24px;flex-shrink:0;}
+.nav-lbl{display:flex;align-items:center;gap:5px;}
+.nav-arrow{position:absolute;right:0;width:50px;height:50px;
+  display:flex;align-items:center;justify-content:center;}
+.new-badge{background:var(--green-badge);color:var(--dark);font-size:14px;
+  padding:5px 6px;border-radius:5px;line-height:1;}
+.sidebar-foot{padding-left:20px;padding-bottom:20px;display:flex;flex-direction:column;gap:10px;}
+.s-btn{height:46px;background:#fff;border:1px solid var(--blue-lt);border-radius:15px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14px;font-weight:700;color:var(--dark);cursor:pointer;
+  width:217px;font-family:'Inter',sans-serif;}
+.collapse{height:50px;display:flex;align-items:center;gap:10px;
+  font-size:16px;color:var(--grey);cursor:pointer;}
+
+/* ── MAIN ── */
+.main{flex:1;padding:73px 0 60px 20px;min-width:0;}
+.main-inner{display:flex;flex-direction:column;gap:20px;max-width:1123px;}
+
+/* Page header */
+.pg-hdr{display:flex;align-items:center;justify-content:space-between;}
+.pg-title-g{display:flex;align-items:center;gap:10px;}
+.pg-title{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;
+  line-height:45px;color:var(--dark);}
+.faq-badge{background:var(--blue-lt);color:var(--dark);font-size:14px;
+  padding:5px 10px;border-radius:50px;cursor:pointer;display:flex;align-items:center;gap:4px;}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;
+  height:46px;padding:10px 15px;border-radius:15px;font-size:14px;font-weight:700;
+  font-family:'Inter',sans-serif;cursor:pointer;border:none;transition:filter .15s;}
+.btn:hover{filter:brightness(.93);}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 5px 10px rgba(62,79,234,.2);}
+.btn-white{background:#fff;color:var(--dark);border:1px solid var(--blue-lt);}
+.btn-full{width:100%;}
+
+/* Filters */
+.filter-row{display:flex;gap:10px;align-items:flex-end;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.grow{flex:1;}
+.flabel{font-size:12px;color:var(--dark);display:flex;align-items:center;gap:3px;}
+.search-box{background:var(--grey-lt);border-radius:10px;height:46px;
+  display:flex;align-items:center;padding:0 12px;gap:5px;}
+.search-box input{flex:1;background:none;border:none;outline:none;
+  font-size:14px;color:var(--grey);font-family:'Inter',sans-serif;}
+.search-box input::placeholder{color:var(--grey);}
+.dd-box{background:var(--grey-lt);border-radius:10px;height:46px;
+  display:flex;align-items:center;padding-left:12px;width:243px;cursor:pointer;}
+.dd-box span{flex:1;font-size:14px;color:var(--grey);}
+.dd-arr{width:50px;height:46px;display:flex;align-items:center;justify-content:center;}
+
+/* Results */
+.results{font-size:20px;font-weight:500;color:var(--grey);}
+.results strong{color:var(--dark);}
+
+/* Domain list */
+.dlist{display:flex;flex-direction:column;gap:5px;}
+.drow{background:#fff;border:1px solid var(--grey-lt);border-radius:10px;
+  height:70px;display:flex;align-items:center;justify-content:space-between;padding:12px;}
+.drow-l{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.durl{font-size:14px;flex:1;min-width:0;}
+.durl .u{color:var(--blue);}
+.durl .p{color:var(--dark);}
+.dentity{flex:1;min-width:0;}
+.dentity-lbl{font-size:12px;color:var(--grey);}
+.dentity-nm{font-size:14px;color:var(--dark);line-height:1.368;}
+
+/* Status pills */
+.pill{display:flex;align-items:center;gap:3px;padding:4px 9px 4px 4px;
+  border-radius:40px;font-size:14px;color:var(--dark);white-space:nowrap;flex-shrink:0;}
+.pill.ok{background:var(--green);}
+.pill.req{background:var(--blue-lt);}
+.pill.pend{background:var(--yellow);}
+.pill.fail{background:var(--red-lt);}
+.pico{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* Pagination */
+.pgn-wrap{display:flex;align-items:center;gap:40px;}
+.pgn{display:flex;align-items:center;}
+.pg-btn{padding:6px 13px;border-radius:8px;font-size:14px;color:var(--grey);
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  border:none;background:none;font-family:'Inter',sans-serif;line-height:1.368;}
+.pg-btn.cur{background:#fff;color:var(--dark);box-shadow:0 4px 6px rgba(103,127,155,.12);}
+.perpage{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:7px;
+  font-size:14px;cursor:pointer;}
+.perpage .lbl{color:var(--grey);}
+
+/* Help btn */
+.help-btn{position:fixed;bottom:30px;right:30px;width:70px;height:70px;
+  background:var(--blue-lt);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 5px 20px rgba(62,79,234,.2);}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(17,44,62,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;overflow-y:auto;padding:40px 0;}
+.overlay.open{display:flex;}
+.modal{background:var(--bg);border-radius:5px;display:flex;
+  position:relative;max-width:650px;width:100%;}
+.m-body{width:606px;flex-shrink:0;padding:90px 81px 90px 125px;
+  display:flex;flex-direction:column;gap:15px;}
+.m-close-col{width:44px;flex-shrink:0;display:flex;align-items:flex-start;}
+.m-close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:none;border:none;color:var(--dark);transition:opacity .15s;}
+.m-close:hover{opacity:.5;}
+
+/* Modal titles */
+.m-title-blk{display:flex;flex-direction:column;gap:5px;text-align:center;width:100%;}
+.m-sub{font-size:20px;font-weight:500;color:var(--dark);line-height:1.368;}
+.m-title{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;
+  line-height:45px;color:var(--dark);}
+.m-body-text{font-size:14px;line-height:1.368;color:var(--dark);}
+
+/* Form elements */
+.fg2{display:flex;flex-direction:column;gap:5px;width:100%;}
+.fm-lbl{font-size:12px;color:var(--dark);}
+.fm-lbl.sm{font-size:14px;color:var(--grey);}
+.fm-in{background:var(--grey-lt);border:none;border-radius:10px;height:46px;
+  padding:0 12px;font-size:14px;color:var(--dark);
+  font-family:'Inter',sans-serif;width:100%;outline:none;}
+.fm-in::placeholder{color:var(--grey);}
+.fm-sel{background:var(--grey-lt);border:none;border-radius:10px;height:46px;
+  padding:0 46px 0 12px;font-size:14px;color:var(--grey);
+  font-family:'Inter',sans-serif;width:100%;outline:none;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23677F9B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center;}
+.fm-sel.val{color:var(--dark);}
+
+/* Error notification */
+.err-notif{background:#fff;border-radius:10px;display:none;overflow:hidden;}
+.err-notif.show{display:flex;}
+.err-icon{width:41px;background:var(--blue-lt);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;}
+.err-txt{padding:15px;font-size:14px;color:var(--dark);line-height:1.42;flex:1;}
+
+/* Accordion */
+.accord{background:var(--blue-lt);border-radius:5px;padding:10px;width:100%;}
+.accord-hdr{display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.accord-q{font-size:14px;color:var(--dark);line-height:1.42;}
+.accord-chev{transition:transform .2s;flex-shrink:0;}
+.accord.open .accord-chev{transform:scaleY(-1);}
+.accord-bdy{display:none;padding-top:10px;font-size:14px;color:var(--dark);line-height:1.368;}
+.accord.open .accord-bdy{display:block;}
+.accord-bdy ul{margin:6px 0 6px 18px;}
+.accord-bdy li{margin-bottom:2px;}
+.accord-bdy a{color:var(--blue);}
+.accord-bdy p+p{margin-top:8px;}
+
+/* Radio group */
+.radio-grp{display:flex;gap:10px;height:40px;}
+.r-opt{flex:1;border:1px solid var(--grey-lt);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px;cursor:pointer;background:#fff;font-size:14px;color:var(--dark);}
+.r-opt.sel{border-color:var(--blue);background:rgba(99,113,242,.1);}
+.r-circle{width:20px;height:20px;border-radius:50%;border:2px solid #ccc;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.r-opt.sel .r-circle{border-color:var(--blue);}
+.r-dot{display:none;width:10px;height:10px;border-radius:50%;background:var(--blue);}
+.r-opt.sel .r-dot{display:block;}
+
+/* Form section */
+.fsec{display:flex;flex-direction:column;gap:15px;width:100%;}
+
+/* Drag & drop */
+.dd-wrap{display:flex;flex-direction:column;gap:5px;width:100%;}
+.dd-hint{font-size:14px;color:var(--grey);}
+.dd-box{position:relative;height:200px;border:1px dashed var(--grey);
+  border-radius:10px;background:var(--bg);}
+.dd-inner{position:absolute;inset:6px;background:var(--grey-lt);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.dd-ct{display:flex;align-items:center;gap:14px;}
+.dd-txt{font-size:12px;color:var(--grey);text-align:center;line-height:1.5;}
+.dd-txt a{color:var(--blue);}
+.dd-types{font-size:12px;font-weight:500;color:var(--grey);line-height:1.6;text-align:left;}
+.restrictions{font-size:12px;color:var(--grey);}
+
+/* Files */
+.files-sec{display:flex;flex-direction:column;gap:10px;width:100%;}
+.files-lbl{font-size:14px;color:var(--grey);}
+.files-list{display:flex;flex-direction:column;gap:5px;}
+.file-item{background:var(--grey-lt);border-radius:10px;height:48px;
+  display:flex;align-items:center;padding:12px;gap:20px;overflow:hidden;}
+.file-nm{font-size:14px;color:var(--dark);white-space:nowrap;}
+.file-ext{color:var(--grey);}
+.file-dt{flex:1;font-size:14px;color:var(--grey);text-align:right;}
+.file-rm{background:none;border:none;cursor:pointer;color:var(--dark);
+  display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;}
+
+/* Btn row */
+.btn-row{display:flex;gap:5px;width:100%;}
+.btn-row .btn{flex:1;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16" fill="none">
+        <path d="M8 2L14 13H2L8 2Z" fill="white"/>
+      </svg>
+    </div>
+    <span class="logo-text">Adsy</span>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-balance">
+      <div class="bal">Balance: <strong>$20.35</strong></div>
+      <div class="bal">Reserved: <strong>$244.55</strong></div>
+      <div class="bal">Bonus: <strong>$0</strong></div>
+    </div>
+    <div class="hdr-icons">
+      <div class="ic-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="#677F9B" stroke-width="1.5"/>
+          <path d="M8 20l4-4 4 4" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 9h8M8 12h5" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="badge">1</span>
+      </div>
+      <div class="ic-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 10a7 7 0 0114 0v4l2 2H3l2-2v-4z" stroke="#677F9B" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M10 20a2 2 0 004 0" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="badge blue">2</span>
+      </div>
+      <div class="avatar">JR</div>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="14" height="16" rx="2" stroke="#677F9B" stroke-width="1.5"/>
+          <circle cx="17.5" cy="17.5" r="3.5" stroke="#677F9B" stroke-width="1.5"/>
+          <path d="M20 20l2.5 2.5" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Search for sites</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 11h10M4 16h7" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M18 14l2.5 2.5L24 13" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>My sites list(s)</span>
+        <div class="nav-arrow"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1l6 5.5L1 12" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#677F9B" stroke-width="1.5"/>
+          <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#677F9B" stroke-width="1.5"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#677F9B" stroke-width="1.5"/>
+          <rect x="13" y="13" width="8" height="8" rx="1.5" stroke="#677F9B" stroke-width="1.5"/>
+        </svg>
+        <span>My projects</span>
+      </div>
+      <div class="nav-item active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#112C3E" stroke-width="1.5"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9" stroke="#112C3E" stroke-width="1.5"/>
+          <path d="M3 12h18" stroke="#112C3E" stroke-width="1.5"/>
+        </svg>
+        <div class="nav-lbl"><span>My domains</span><span class="new-badge">new</span></div>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="2" width="16" height="20" rx="2" stroke="#677F9B" stroke-width="1.5"/>
+          <path d="M8 8h8M8 12h8M8 16h4" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Tasks</span>
+        <div class="nav-arrow"><svg width="8" height="13" viewBox="0 0 8 13" fill="none"><path d="M1 1l6 5.5L1 12" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M3 20V9l9-6 9 6v11H3z" stroke="#677F9B" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="9" y="13" width="6" height="7" rx="1" stroke="#677F9B" stroke-width="1.5"/>
+        </svg>
+        <span>Content purchase</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="9" cy="7" r="3" stroke="#677F9B" stroke-width="1.5"/>
+          <circle cx="17" cy="7" r="3" stroke="#677F9B" stroke-width="1.5"/>
+          <path d="M2 21c0-3.87 3.13-7 7-7h6c3.87 0 7 3.13 7 7" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Earn $1,000+/month!</span>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <button class="s-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" stroke="#112C3E" stroke-width="1.5"/><path d="M8 20l4-4 4 4" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Share feedback
+      </button>
+      <button class="s-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24C17.5 15.38 18.74 15.6 20 15.6c.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.27.2 2.5.57 3.65.11.35.03.74-.22 1L6.6 10.8z" stroke="#112C3E" stroke-width="1.5"/></svg>
+        Demo Call
+      </button>
+      <div class="collapse">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#677F9B" stroke-width="1.5"/><path d="M14 8l-4 4 4 4" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Collapse view</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="main-inner">
+
+      <!-- Page title row -->
+      <div class="pg-hdr">
+        <div class="pg-title-g">
+          <h1 class="pg-title">My domain(s)</h1>
+          <div class="faq-badge">FAQ</div>
+        </div>
+        <button class="btn btn-blue" onclick="openModal('m-add')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          Add domain
+        </button>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-row">
+        <div class="fg grow">
+          <label class="flabel">Domain name</label>
+          <div class="search-box">
+            <input type="text" placeholder="Domain name">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#677F9B" stroke-width="1.5"/><path d="M16 16l3.5 3.5" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="flabel">
+            Verification status
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="#677F9B"/><text x="6" y="9.5" text-anchor="middle" fill="#677F9B" font-size="7" font-family="Inter" font-weight="700">i</text></svg>
+          </label>
+          <div class="dd-box">
+            <span>All</span>
+            <div class="dd-arr"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="results"><span>Results: </span><strong>200 </strong></div>
+
+      <!-- Domain list -->
+      <div class="dlist">
+        <div class="drow">
+          <div class="drow-l">
+            <div class="durl"><span class="u">domain1.com</span><span class="p">/mainpage</span></div>
+            <div class="dentity"><div class="dentity-lbl">Legal Entity Name</div><div class="dentity-nm">Fancy AI</div></div>
+          </div>
+          <div class="pill ok">
+            <div class="pico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0E810C"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Verification successful
+          </div>
+        </div>
+        <div class="drow">
+          <div class="drow-l">
+            <div class="durl"><span class="u">domain2.com</span><span class="p">/mainpage</span></div>
+            <div class="dentity"><div class="dentity-lbl">Legal Entity Name</div><div class="dentity-nm">Smart AI</div></div>
+          </div>
+          <div class="pill req">
+            <div class="pico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#3E4FEA"/><text x="12" y="16.5" text-anchor="middle" fill="#fff" font-size="12" font-family="Inter" font-weight="700">i</text></svg></div>
+            Requires verification
+          </div>
+        </div>
+        <div class="drow">
+          <div class="drow-l">
+            <div class="durl"><span class="u">domain3.com</span><span class="p">/mainpage</span></div>
+            <div class="dentity"><div class="dentity-lbl">Legal Entity Name</div><div class="dentity-nm">Hardworked AI</div></div>
+          </div>
+          <div class="pill pend">
+            <div class="pico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#677F9B" stroke-width="1.5" fill="none"/><path d="M12 7v5l3 3" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Undergoing verification
+          </div>
+        </div>
+        <div class="drow">
+          <div class="drow-l">
+            <div class="durl"><span class="u">domain4.com</span><span class="p">/mainpage</span></div>
+            <div class="dentity"><div class="dentity-lbl">Legal Entity Name</div><div class="dentity-nm">Wise AI</div></div>
+          </div>
+          <div class="pill fail">
+            <div class="pico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ED254E"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            Verification failed
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pgn-wrap">
+        <div class="pgn">
+          <button class="pg-btn"><svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M5 1L1 5l4 4" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prev</button>
+          <button class="pg-btn">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <button class="pg-btn">…</button>
+          <button class="pg-btn">98</button>
+          <button class="pg-btn cur">99</button>
+          <button class="pg-btn" style="color:#B3BFCD">Next<svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1l4 4-4 4" stroke="#B3BFCD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="perpage">
+          <span class="lbl">Show:</span>
+          <span>10 Per Page</span>
+          <svg width="8" height="5" viewBox="0 0 8 5" fill="none"><path d="M1 1l3 3 3-3" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Floating help -->
+<div class="help-btn">
+  <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+    <circle cx="17" cy="17" r="16" stroke="#3E4FEA" stroke-width="1.5"/>
+    <text x="17" y="23" text-anchor="middle" fill="#3E4FEA" font-size="20" font-family="Inter" font-weight="700">?</text>
+  </svg>
+</div>
+
+<!-- ═══════════ MODAL 1: Add Domain ═══════════ -->
+<div class="overlay" id="m-add">
+  <div class="modal">
+    <div class="m-body">
+      <div style="text-align:center"><h2 class="m-title">Add domain</h2></div>
+      <div class="fg2">
+        <label class="fm-lbl">Main Domain</label>
+        <input class="fm-in" id="dom-inp" type="text" placeholder="http(s)://newdomain1.com">
+      </div>
+      <div class="err-notif" id="dom-err">
+        <div class="err-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#3E4FEA" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" fill="#3E4FEA" font-size="12" font-family="Inter" font-weight="700">i</text></svg>
+        </div>
+        <div class="err-txt">This domain is already exist in our system</div>
+      </div>
+      <button class="btn btn-blue btn-full" onclick="handleAdd()">Add domain</button>
+    </div>
+    <div class="m-close-col">
+      <button class="m-close" onclick="closeModal('m-add')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL 2: Verify Domain Info ═══════════ -->
+<div class="overlay" id="m-vinfo">
+  <div class="modal">
+    <div class="m-body">
+      <div class="m-title-blk">
+        <div class="m-sub">newdomain1.com</div>
+        <h2 class="m-title">Verify Domain</h2>
+      </div>
+      <p class="m-body-text">
+        Verify your domain to proceed with your orders. Filling out the verification form takes a few minutes. Once verified, you'll be able to place orders instantly, as usual. <strong>Click the "Verify domain" button</strong> to complete the form and continue.<br><br>
+        <strong>N.B.</strong> If you don't verify your domain, you won't be able to place the tasks instantly. All Tasks will be saved as Drafts.
+      </p>
+      <div class="accord" id="acc">
+        <div class="accord-hdr" onclick="toggleAcc()">
+          <span class="accord-q">Why do I need to verify my domain?</span>
+          <svg class="accord-chev" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="accord-bdy">
+          <p>We're required to verify domains due to our updated compliance rules.<br>Here's how it works:</p>
+          <ul>
+            <li>Click "Verify domain" button</li>
+            <li>Complete the short form and submit it</li>
+            <li>Our system and compliance team will review your domain</li>
+          </ul>
+          <p>Some domains are approved instantly. Others – especially those in gray/restricted niches – may require manual review. If approved instantly, you can proceed with your order right away. Otherwise, verification may take additional time.</p>
+          <p>You can track your domain status by hovering over your name tag in the top right corner or the "<a href="#">My domains</a>" section.</p>
+        </div>
+      </div>
+      <button class="btn btn-blue btn-full" onclick="goForm()">Verify Domain</button>
+    </div>
+    <div class="m-close-col">
+      <button class="m-close" onclick="closeModal('m-vinfo')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODAL 3: Verify Domain Form ═══════════ -->
+<div class="overlay" id="m-vform">
+  <div class="modal">
+    <div class="m-body">
+      <div class="m-title-blk">
+        <div class="m-sub">newdomain1.com</div>
+        <h2 class="m-title">Verify domain</h2>
+      </div>
+
+      <div class="fsec">
+        <div class="fg2">
+          <label class="fm-lbl sm">Domain</label>
+          <input class="fm-in" type="text" value="http(s)://newdomain3.com">
+        </div>
+        <div class="fg2">
+          <label class="fm-lbl sm">Legal Entity Type*</label>
+          <div class="radio-grp">
+            <div class="r-opt sel" onclick="selRadio(this)">
+              <div class="r-circle"><div class="r-dot"></div></div>Company
+            </div>
+            <div class="r-opt" onclick="selRadio(this)">
+              <div class="r-circle"><div class="r-dot"></div></div>Private Person
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fg2">
+          <label class="fm-lbl sm">Legal Entity Name*</label>
+          <input class="fm-in" type="text" placeholder="LET company">
+        </div>
+        <div class="fg2">
+          <label class="fm-lbl sm">Country of Residence*</label>
+          <select class="fm-sel">
+            <option value="" disabled selected>Select country</option>
+            <option>United States</option><option>United Kingdom</option>
+            <option>Germany</option><option>France</option><option>Canada</option>
+          </select>
+        </div>
+        <div class="fg2">
+          <label class="fm-lbl sm">Is a license required for your type of activity?*</label>
+          <select class="fm-sel val">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dd-wrap">
+        <p class="dd-hint">Please attach up to 10 files that prove your license for verification purposes</p>
+        <div class="dd-box">
+          <div class="dd-inner">
+            <div class="dd-ct">
+              <svg width="44" height="54" viewBox="0 0 44 54" fill="none">
+                <rect x="1" y="5" width="36" height="44" rx="3" fill="#D0D8E4" stroke="#677F9B" stroke-width="1.2"/>
+                <rect x="5" y="1" width="36" height="44" rx="3" fill="#E8EDF3" stroke="#677F9B" stroke-width="1.2"/>
+                <rect x="3" y="7" width="36" height="44" rx="3" fill="#fff" stroke="#677F9B" stroke-width="1.2"/>
+                <path d="M11 22h18M11 28h12" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M11 17h6" stroke="#677F9B" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="dd-txt">Drag your file here or <a href="#">browse</a><br>to upload</div>
+              </div>
+              <div class="dd-types">jpg,<br>jpeg,<br>png</div>
+            </div>
+          </div>
+        </div>
+        <p class="restrictions">Restrictions: no larger than 2MB, jpg, jpeg, png, gif, webp, txt, pdf, doc, docx, heic, heif.</p>
+      </div>
+
+      <div class="files-sec">
+        <div class="files-lbl">Files:</div>
+        <div class="files-list">
+          <div class="file-item">
+            <span class="file-nm">File name1<span class="file-ext">.jpg</span></span>
+            <span class="file-dt">12.01.2024</span>
+            <button class="file-rm" onclick="rmFile(this)">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <div class="file-item">
+            <span class="file-nm">File name2<span class="file-ext">.jpg</span></span>
+            <span class="file-dt">12.01.2024</span>
+            <button class="file-rm" onclick="rmFile(this)">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-blue" onclick="submitVerify()">Verify domain</button>
+        <button class="btn btn-white" onclick="closeModal('m-vform')">Cancel</button>
+      </div>
+    </div>
+    <div class="m-close-col">
+      <button class="m-close" onclick="closeModal('m-vform')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="#112C3E" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+let addClicks = 0;
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (!document.querySelector('.overlay.open')) document.body.style.overflow = '';
+  if (id === 'm-add') { addClicks = 0; document.getElementById('dom-err').classList.remove('show'); }
+}
+function handleAdd() {
+  if (addClicks === 0) {
+    document.getElementById('dom-err').classList.add('show');
+    addClicks++;
+  } else {
+    closeModal('m-add');
+    setTimeout(() => openModal('m-vinfo'), 160);
+  }
+}
+function goForm() {
+  closeModal('m-vinfo');
+  setTimeout(() => openModal('m-vform'), 160);
+}
+function toggleAcc() { document.getElementById('acc').classList.toggle('open'); }
+function selRadio(el) {
+  el.parentElement.querySelectorAll('.r-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function rmFile(btn) { btn.closest('.file-item').remove(); }
+function submitVerify() {
+  closeModal('m-vform');
+  const banner = document.createElement('div');
+  banner.textContent = '✓ Domain verification submitted successfully!';
+  Object.assign(banner.style, {
+    position:'fixed', bottom:'100px', right:'30px', background:'#C0F4C2',
+    color:'#112C3E', padding:'14px 20px', borderRadius:'10px',
+    fontFamily:'Inter,sans-serif', fontWeight:'500', fontSize:'14px',
+    boxShadow:'0 4px 16px rgba(0,0,0,.12)', zIndex:'400'
+  });
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 3000);
+}
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => closeModal(o.id));
+});
+</script>
+</body>
+</html>
